@@ -1,0 +1,234 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Found Items - Campus Found</title>
+    <style>
+        /* ===== 1. General System Style ===== */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0f2027; 
+            background: linear-gradient(rgba(15, 32, 39, 0.8), rgba(15, 32, 39, 0.8)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #fff;
+            padding: 100px 5% 50px;
+        }
+
+        /* ===== 2. Transparent Header ===== */
+        .main-header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: rgba(15, 32, 39, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(56, 239, 125, 0.2);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo { font-size: 26px; font-weight: 700; color: #fff; text-decoration: none; }
+        .logo span { color: #38ef7d; }
+
+        .navbar ul { list-style: none; display: flex; align-items: center; gap: 30px; }
+        .navbar a { color: #fff; text-decoration: none; font-size: 15px; transition: 0.3s; }
+        .navbar a:hover, .navbar a.active { color: #38ef7d; }
+
+        /* ===== 3. Items Section Layout ===== */
+        .items-section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .items-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .items-section h2 span { color: #38ef7d; }
+
+        /* Grid System for Cards */
+        #itemsList {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* ===== 4. Item Card Style (Glassmorphism) ===== */
+        .item-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(56, 239, 125, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .item-card h3 {
+            color: #38ef7d;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .item-card p {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        .item-card strong { color: #fff; }
+
+        .category-badge {
+            display: inline-block;
+            background: rgba(56, 239, 125, 0.2);
+            color: #38ef7d;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* ===== 5. Empty & Link Buttons ===== */
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .empty-message h1 { color: #ff4d4d; font-size: 2rem; margin-bottom: 10px; }
+
+        .link-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: #0f2027;
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .link-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(56, 239, 125, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="home.html" class="logo">Campus <span>Found</span></a>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="items.html" class="active">View Items</a></li>
+                    <li><a href="report.html">Report Item</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="items-section">
+        <h2>Items <span>Found on Campus</span></h2>
+
+        <div id="itemsList">
+            </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+             <a href="report.html" class="link-btn">Report New Item</a>
+        </div>
+    </section>
+
+    <script>
+          const itemsList = document.getElementById('itemsList');
+
+        function displayItems() {
+            itemsList.innerHTML = "";
+
+            let items = JSON.parse(localStorage.getItem('foundItems')) || [];
+
+        
+            if (items.length === 0) {
+                itemsList.innerHTML = `
+                    <div class="empty-message">
+                        <h1>Ma jiraan waxyaabo la helay!</h1>
+                        <p>Waqtigan ma jirto wax alaab ah oo ku jirta liiska.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.classList.add('item-card');
+
+                card.innerHTML = `
+                    <h3>${item.itemName}</h3>
+                    <p><strong>Category:</strong> ${item.category}</p>
+                    <p><strong>Location:</strong> ${item.location}</p>
+                    <p><strong>Date:</strong> ${item.date}</p>
+                    <p><strong>Time:</strong> ${item.time}</p>
+                    <p><strong>Description:</strong> ${item.description}</p>
+                    <p><strong>Finder:</strong> ${item.finderName}</p>
+                    <p><strong>Contact:</strong> ${item.contact}</p>
+                    <p><strong>Class:</strong> ${item.classDept}</p>
+                    <hr>
+                    <button class="claim-btn" onclick="claimItem(${index})" 
+                        style="background-color: #28a745; color: white; border: none; padding: 12px; cursor: pointer; border-radius: 5px; width: 100%; font-weight: bold; margin-top: 10px;">
+                        Mark as Claimed
+                    </button>
+                `;
+
+                itemsList.appendChild(card);
+            });
+        }
+
+        function claimItem(index) {
+            const confirmAction = confirm("Ma hubtaa in alaabtan la helay (Claimed)? Haddii aad OK dhahdo, waxaa laga saari doonaa liiska.");
+
+            if (confirmAction) {
+                let items = JSON.parse(localStorage.getItem('foundItems')) || [];
+                items.splice(index, 1);
+                localStorage.setItem('foundItems', JSON.stringify(items));
+                displayItems();
+                alert("Alaabta waa laga saaray liiska si guul leh!");
+            }
+        }
+
+        displayItems();
+    </script>
+
+</body>
+</html>

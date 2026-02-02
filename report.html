@@ -1,0 +1,332 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item</title>
+    <style>
+        /* ===== 1. General System Style ===== */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Background-ka nidaamkaaga */
+            background: #0f2027; 
+            background: linear-gradient(rgba(15, 32, 39, 0.8), rgba(15, 32, 39, 0.8)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            padding: 100px 20px 50px; /* Booska header-ka */
+        }
+
+        /* ===== 2. Transparent Header ===== */
+        .main-header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: rgba(15, 32, 39, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(56, 239, 125, 0.2);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo { font-size: 26px; font-weight: 700; color: #fff; text-decoration: none; }
+        .logo span { color: #38ef7d; }
+
+        .navbar ul { list-style: none; display: flex; align-items: center; gap: 30px; }
+        .navbar a { color: #fff; text-decoration: none; font-size: 15px; transition: 0.3s; }
+        .navbar a:hover, .navbar a.active { color: #38ef7d; }
+
+        /* ===== 3. Form Section (Glassmorphism) ===== */
+        .form-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 24px;
+        }
+
+        /* Form Layout */
+        #foundForm {
+            display: grid;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #38ef7d; /* Green accent */
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #38ef7d;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 10px rgba(56, 239, 125, 0.2);
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        /* Select styling fix */
+        option {
+            background: #0f2027;
+            color: #fff;
+        }
+
+        /* Button Style */
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: #0f2027;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(56, 239, 125, 0.4);
+        }
+
+        /* Link Button */
+        .link-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #38ef7d;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .link-btn:hover {
+            border-bottom: 1px solid #38ef7d;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="home.html" class="logo">Campus <span>Found</span></a>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="items.html">View Items</a></li>
+                    <li><a href="report.html" class="active">Report Item</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="portfolio.html">portfolio</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="form-section">
+        <h2>Report <span>Found Item</span></h2>
+
+        <form id="foundForm">
+            <div>
+                <label>Item Name:</label>
+                <input type="text" id="itemName" placeholder="Waa maxay alaabta?">
+            </div>
+
+            <div>
+                <label>Category:</label>
+                <select id="category">
+                    <option value="">Select Category</option>
+                    <option>Phone</option>
+                    <option>Bag</option>
+                    <option>Book</option>
+                    <option>ID Card</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Location Found:</label>
+                <input type="text" id="location" placeholder="Halkeebaad ka heshay?">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label>Date:</label>
+                    <input type="date" id="date">
+                </div>
+                <div style="flex: 1;">
+                    <label>Time:</label>
+                    <input type="time" id="time">
+                </div>
+            </div>
+
+            <div>
+                <label>Description:</label>
+                <textarea id="description" placeholder="Sharaxaad ka bixi (Midabka, calaamad gaar ah...)"></textarea>
+            </div>
+
+            <div>
+                <label>Your Name:</label>
+                <input type="text" id="finderName" placeholder="Magacaaga">
+            </div>
+
+            <div>
+                <label>Contact Info:</label>
+                <input type="text" id="contact" placeholder="Tusaale: 61XXXXXXX">
+            </div>
+
+            <div>
+                <label>Class / Department:</label>
+                <input type="text" id="classDept" placeholder="Class-kaaga ama Waaxdaada">
+            </div>
+
+            <button type="submit">Submit Item</button>
+        </form>
+
+        <div style="text-align: center;">
+            <a href="items.html" class="link-btn">View All Found Items →</a>
+        </div>
+    </section>
+
+    <script>
+        const form = document.getElementById('foundForm');
+        const dateInput = document.getElementById('date');
+        const timeInput = document.getElementById('time');
+        const contactInput = document.getElementById('contact');
+
+    
+        const now = new Date();
+        const todayString = now.toISOString().split('T')[0];
+        dateInput.setAttribute('max', todayString);
+
+    
+        dateInput.addEventListener('change', function() {
+            if (this.value > todayString) {
+                alert("Khalad: Taariikhda mustaqbalka lama ogola!");
+                this.value = ""; 
+                this.style.border = "2px solid red";
+            } else {
+                this.style.border = "1px solid #ccc";
+                checkTime();
+            }
+        });
+
+    
+        function checkTime() {
+            if (dateInput.value && timeInput.value) {
+                const now = new Date();
+                const selectedDateTime = new Date(`${dateInput.value}T${timeInput.value}`);
+                if (selectedDateTime > now) {
+                    alert("Khalad: Waqtiga mustaqbalka lama ogola!");
+                    timeInput.value = ""; 
+                    timeInput.style.border = "2px solid red";
+                } else {
+                    timeInput.style.border = "1px solid #ccc";
+                }
+            }
+        }
+        timeInput.addEventListener('change', checkTime);
+
+        
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+
+            const inputIds = ['itemName', 'category', 'location', 'date', 'time', 'description', 'finderName', 'contact', 'classDept'];
+            let isEmpty = false;
+
+            for (let id of inputIds) {
+                const element = document.getElementById(id);
+                element.style.border = "1px solid #ccc";
+                if (element.value.trim() === "") {
+                    alert("Fadlan buuxi meesha banaan: " + id);
+                    element.style.border = "2px solid red";
+                    element.focus();
+                    isEmpty = true;
+                    break;
+                }
+            }
+            if (isEmpty) return;
+
+            
+            const phonePattern = /^(252)?(61|62|68|77)\d{7}$/;
+
+if (!phonePattern.test(contactInput.value.trim())) {
+    alert("Khalad: Fadlan geli lambar sax ah (Tusaale: 61XXXXXXX ama 25261XXXXXXX).");
+    contactInput.style.border = "2px solid red";
+    contactInput.focus();
+    return;
+}
+
+
+            
+            const item = {
+                itemName: document.getElementById('itemName').value,
+                category: document.getElementById('category').value,
+                location: document.getElementById('location').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                description: document.getElementById('description').value,
+                finderName: document.getElementById('finderName').value,
+                contact: contactInput.value,
+                classDept: document.getElementById('classDept').value
+            };
+
+            let items = JSON.parse(localStorage.getItem('foundItems')) || [];
+            items.push(item);
+            localStorage.setItem('foundItems', JSON.stringify(items));
+            window.location.href = "items.html";
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diiwaangelinta - Lost & Found</title>
+    <style>
+        /* ===== 1. General Reset & Background ===== */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Background-ka D1 ee aan hore u soo isticmaalnay */
+            background: linear-gradient(rgba(15, 32, 39, 0.85), rgba(15, 32, 39, 0.85)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756dee97c?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ededed;
+        }
+
+        /* ===== 2. Glassmorphism Container ===== */
+        .container {
+            background: rgba(255, 255, 255, 0.05); /* Transparent White */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            width: 95%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 24px;
+        }
+
+        h2 span {
+            color: #38ef7d; /* Green Accent */
+        }
+
+        /* ===== 3. Form Styling ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #38ef7d;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 15px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s all ease;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        input:focus {
+            border-color: #38ef7d;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 15px rgba(56, 239, 125, 0.2);
+        }
+
+        /* ===== 4. Error Message ===== */
+        .error-msg {
+            color: #ff4d4d;
+            background: rgba(255, 77, 77, 0.1);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none; /* JS ayaa soo bandhigi doona */
+            border-left: 4px solid #ff4d4d;
+            text-align: center;
+        }
+
+        /* ===== 5. Button Styling ===== */
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: #0f2027;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(56, 239, 125, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* Chrome/Safari input arrows removal */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none; margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Registe<span>ration</span></h2>
+        
+        <form id="regForm">
+            <div class="form-group">
+                <label>Magaca Buuxa</label>
+                <input type="text" id="username" placeholder="Geli magacaaga">
+            </div>
+            
+            <div class="form-group">
+                <label>Da'da</label>
+                <input type="number" id="age" placeholder="Tusaale: 20">
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Ugu yaraan 8 xaraf (A-z, 0-9, @)">
+            </div>
+
+            <p id="regError" class="error-msg"></p>
+
+            <button type="submit">submit now</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const age = document.getElementById('age').value;
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('regError');
+
+            // Nadiifi ciladihii hore
+            error.style.display = "none";
+
+            // Validation Logic
+            if (username === "") {
+                error.innerText = "Fadlan magaca geli.";
+                error.style.display = "block";
+            } else if (age === "" || age < 15) {
+                error.innerText = "Da'du waa inay ka weyntahay 15 sano.";
+                error.style.display = "block";
+            } else if (pass.length < 8) {
+                error.innerText = "Password-ku waa inuu ugu yaraan 8 xaraf yahay.";
+                error.style.display = "block";
+            } else {
+                alert("Registration successfuly!");
+                // Halkan wuxuu u gudbiyaa bogga warbixinta (Report Page)
+                window.location.href = "report.html"; 
+            }
+        });
+
+    </script>
+</body>
+</html>
